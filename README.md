@@ -1,36 +1,65 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# The Kishan Group — Corporate Website
 
-## Getting Started
+Luxury corporate website for **The Kishan Group**, a family-owned hotel management and development company headquartered in Reno, Nevada.
+Designed & developed by [Nexora Digital LLC](https://www.nexoradigital.live/).
 
-First, run the development server:
+**Stack:** Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · Motion · d3-geo · Zod · pdf-lib · Resend · Vercel
+
+## Run locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local   # optional — forms run in demo mode without it
+npm run dev                  # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Deploy (Vercel)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Import this repo in Vercel (framework preset: Next.js).
+2. Add the environment variables from `.env.example`:
+   - `RESEND_API_KEY`, `MAIL_FROM` (on a domain verified in Resend)
+   - `CAREERS_EMAIL`: inbox that receives job applications
+   - `INQUIRY_EMAIL`: inbox that receives partnership and contact inquiries
+3. Deploy.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Online job application
 
-## Learn More
+`/careers/apply` is a 5-step form that mirrors the company's paper *Employment / Job Application* section by section
+(personal, eligibility, education, 3 employers, 3 references, military, background consent, certification and typed signature).
 
-To learn more about Next.js, take a look at the following resources:
+On submit, `/api/apply`:
+1. Validates everything server-side (Zod), checks a honeypot and minimum fill time, and rate-limits by IP.
+2. Validates the optional résumé by extension **and** file signature (PDF/DOC/DOCX, ≤ 4 MB).
+3. Generates a branded **PDF of the completed application**.
+4. Emails it to `CAREERS_EMAIL` **with the PDF and résumé attached** (reply-to = applicant), then sends the applicant a confirmation.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+> **SSN is deliberately not collected online.** Emailing Social Security Numbers is a data-security liability; collect it during onboarding.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Without email env vars the form runs in **demo mode** and offers the generated PDF for download, so the client can preview the flow.
 
-## Deploy on Vercel
+## Where to edit content
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+| What | File |
+| --- | --- |
+| Company address, phone, nav, brands, dev credit | `src/lib/site.ts` |
+| Properties (add/remove, `published` flag, booking links, photos) | `src/data/properties.ts` |
+| Values, capabilities, timeline | `src/data/content.ts` |
+| Leadership profiles (empty until approved) | `src/data/leadership.ts` |
+| Job postings (empty → general application shown) | `src/data/jobs.ts` |
+| Photography registry (authentic vs demo) | `src/lib/media.ts` |
+| Hero film | `public/video/kishan-film.mp4` + poster |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Map outlines are pre-generated: `node scripts/build-map.mjs`.
+
+## Content verification notes (for client review)
+
+- Property list = official Property Directory (Dec 2026). "Four Points at Sheraton Juneau" corrected to *Four Points by Sheraton Juneau*.
+- **Hotel Bayfront** still says "Coming Soon 2025" on the live site. Confirm the timeline.
+- **Best Western Helena**: the booking URL says "Helena Capitol Hotel". Confirm the exact name.
+- **Hotel Arya (Miami)** and the other historical properties in the brief are **not** on the current directory. Hotel Arya is kept with `published: false`.
+- HQ address uses the live site (5851 S. Virginia St., Reno, NV 89502), not the 1975 Selmi Drive address in the brief.
+- Statistics come only from published facts (property count, states, brand relationships, three founding grandsons). There are no invented revenue, room or year figures.
+- Corporate values are **proposed messaging** drawn from About-page language.
+- Brand relationships are shown as typographic wordmarks. Swap in official logo files once brand-usage approval is in hand.
+- Demo imagery from Unsplash is flagged `authentic: false` in `src/lib/media.ts`. The hero film is a brand mood film, not footage of company properties. Replace both with licensed property photography and footage when available.
+- `/admin` is a **clearly labelled preview** with no backend. Production plan: Supabase Auth + RLS + role-based access.
