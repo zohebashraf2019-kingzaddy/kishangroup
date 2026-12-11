@@ -8,9 +8,9 @@ export function Logo({ variant = "full", tone = "white", className = "" }: { var
   return <Image src={src} alt="The Kishan Group — A Lodging Company" width={w} height={h} className={className} priority />;
 }
 
-export function HeaderLogo({ compact }: { compact: boolean }) {
+export function HeaderLogo({ compact, onClick }: { compact: boolean; onClick?: React.MouseEventHandler<HTMLAnchorElement> }) {
   return (
-    <Link href="/" aria-label="The Kishan Group home" className="flex items-center gap-3">
+    <Link href="/" onClick={onClick} aria-label="The Kishan Group home" className="flex items-center gap-3">
       <Logo variant="mark" className={`h-auto transition-all duration-500 ${compact ? "w-10" : "w-12"}`} />
       <span className="flex flex-col leading-none">
         <span className="font-serif text-[1.35rem] tracking-[0.12em] text-ivory uppercase">Kishan Group</span>

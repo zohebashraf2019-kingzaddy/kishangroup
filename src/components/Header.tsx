@@ -36,6 +36,30 @@ export function Header() {
 
   if (pathname.startsWith("/admin")) return null;
 
+  /** Clicking a link to the page you're already on: glide to the top instead of re-running navigation. */
+  const toTopIfSamePage = (href: string) => (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (href !== pathname || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+    e.preventDefault();
+    setOpen(false);
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const start = window.scrollY;
+    if (reduce || start < 2) {
+      window.scrollTo({ top: 0, behavior: "instant" });
+    } else {
+      // Fixed-duration eased glide (browser smooth-scroll gets slow on long pages).
+      const duration = Math.min(800, 350 + start / 25);
+      const t0 = performance.now();
+      const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+      const step = (now: number) => {
+        const t = Math.min(1, (now - t0) / duration);
+        window.scrollTo({ top: Math.round(start * (1 - ease(t))), behavior: "instant" });
+        if (t < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    }
+    if (window.location.hash) history.replaceState(null, "", pathname);
+  };
+
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
   const primary = nav.filter((n) => n.href !== "/");
 
@@ -50,7 +74,7 @@ export function Header() {
         }`}
       >
         <div className="container-lux flex items-center justify-between gap-6">
-          <HeaderLogo compact={scrolled} />
+          <HeaderLogo compact={scrolled} onClick={toTopIfSamePage("/")} />
 
           <nav aria-label="Primary" className="hidden min-[1380px]:block">
             <ul className="flex items-center gap-5 2xl:gap-7">
@@ -58,6 +82,7 @@ export function Header() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
+                    onClick={toTopIfSamePage(item.href)}
                     aria-current={isActive(item.href) ? "page" : undefined}
                     className={`relative py-2 text-[0.64rem] font-medium tracking-[0.16em] whitespace-nowrap uppercase transition-colors duration-300 ${
                       isActive(item.href) ? "text-gold" : "text-ivory/85 hover:text-ivory"
@@ -114,7 +139,7 @@ export function Header() {
                     transition={{ duration: 0.7, ease, delay: 0.25 + i * 0.05 }}
                     className="border-b border-ivory/10"
                   >
-                    <Link href={item.href} className="flex items-baseline gap-5 py-3.5">
+                    <Link href={item.href} onClick={toTopIfSamePage(item.href)} className="flex items-baseline gap-5 py-3.5">
                       <span className="w-6 text-[0.6rem] tracking-[0.2em] text-gold">{String(i + 1).padStart(2, "0")}</span>
                       <span className={`font-serif text-[2rem] leading-none sm:text-5xl ${isActive(item.href) ? "text-gold" : "text-ivory"}`}>{item.label}</span>
                     </Link>
