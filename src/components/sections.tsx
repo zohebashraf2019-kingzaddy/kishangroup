@@ -2,7 +2,7 @@ import Link from "next/link";
 import { GoldLine, Reveal, SplitHeadline, Counter } from "./motion";
 import { SmartImage } from "./SmartImage";
 import { brands } from "@/lib/site";
-import { portfolioStats } from "@/data/properties";
+import { portfolioStats, publishedProperties } from "@/data/properties";
 import type { Media } from "@/lib/media";
 
 export function SectionHeading({
@@ -92,12 +92,34 @@ export function BrandStrip() {
           </Reveal>
         </div>
         <ul id="brands-heading" className="mt-16 grid grid-cols-2 border-t border-l border-charcoal/15 sm:grid-cols-3 lg:grid-cols-5">
-          {brands.map((b, i) => (
-            <Reveal as="li" key={b.name} delay={i * 0.06} className="group flex aspect-[5/3] flex-col items-center justify-center border-r border-b border-charcoal/15 px-4 text-center transition-colors duration-500 hover:bg-navy">
-              <span className="font-serif text-3xl text-charcoal/70 transition-colors duration-500 group-hover:text-ivory md:text-[2.1rem]">{b.name}</span>
-              <span className="mt-2 text-[0.55rem] font-semibold tracking-[0.3em] text-charcoal/40 uppercase transition-colors duration-500 group-hover:text-gold">{b.sub}</span>
-            </Reveal>
-          ))}
+          {brands.map((b, i) => {
+            const count = b.portfolioBrand ? publishedProperties.filter((p) => p.brand === b.portfolioBrand).length : 0;
+            const inner = (
+              <>
+                <span className="font-serif text-3xl text-charcoal/70 transition-colors duration-500 group-hover:text-ivory md:text-[2.1rem]">{b.name}</span>
+                <span className="mt-2 text-[0.55rem] font-semibold tracking-[0.3em] text-charcoal/40 uppercase transition-colors duration-500 group-hover:text-gold">{b.sub}</span>
+                {count > 0 ? (
+                  <span className="mt-5 text-[0.6rem] font-semibold tracking-[0.22em] text-gold uppercase opacity-70 transition-opacity duration-500 group-hover:opacity-100">
+                    {count} {count === 1 ? "Hotel" : "Hotels"} <span aria-hidden>→</span>
+                  </span>
+                ) : (
+                  <span className="mt-5 text-[0.6rem] font-semibold tracking-[0.22em] text-charcoal/35 uppercase">Brand Partner</span>
+                )}
+              </>
+            );
+            const tile = "group flex aspect-[5/3] h-full w-full flex-col items-center justify-center px-4 text-center transition-colors duration-500";
+            return (
+              <Reveal as="li" key={b.name} delay={i * 0.06} className="border-r border-b border-charcoal/15">
+                {count > 0 ? (
+                  <Link href={`/portfolio?brand=${encodeURIComponent(b.portfolioBrand!)}#properties`} className={`${tile} hover:bg-navy`} aria-label={`View ${count} ${b.name} ${count === 1 ? "hotel" : "hotels"} in our portfolio`}>
+                    {inner}
+                  </Link>
+                ) : (
+                  <div className={tile.replace("group ", "")}>{inner}</div>
+                )}
+              </Reveal>
+            );
+          })}
         </ul>
         <p className="mt-6 text-xs text-charcoal/50">
           Brand names are trademarks of their respective owners and are shown to identify franchise and management relationships.

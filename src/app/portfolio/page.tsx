@@ -12,7 +12,10 @@ export const metadata: Metadata = {
   alternates: { canonical: "/portfolio" },
 };
 
-export default function PortfolioPage() {
+export default async function PortfolioPage({ searchParams }: { searchParams: Promise<{ brand?: string }> }) {
+  const { brand } = await searchParams;
+  const knownBrands = new Set(publishedProperties.map((p) => p.brand).filter(Boolean) as string[]);
+  const initialBrand = brand && knownBrands.has(brand) ? brand : "All";
   return (
     <>
       <PageHero
@@ -23,9 +26,9 @@ export default function PortfolioPage() {
         crumbs={[{ label: "Our Portfolio", href: "/portfolio" }]}
         short
       />
-      <section className="bg-ivory py-20 md:py-28">
+      <section id="properties" className="scroll-mt-20 bg-ivory py-20 md:py-28">
         <div className="container-lux">
-          <PortfolioExplorer properties={publishedProperties} />
+          <PortfolioExplorer properties={publishedProperties} initialBrand={initialBrand} />
         </div>
       </section>
       <ClosingCta image={media.baranof} />

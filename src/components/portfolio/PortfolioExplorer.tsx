@@ -9,12 +9,12 @@ import { PortfolioMap } from "./PortfolioMap";
 const ease = [0.22, 1, 0.36, 1] as const;
 const uniq = (a: (string | undefined)[]) => [...new Set(a.filter(Boolean) as string[])].sort();
 
-export function PortfolioExplorer({ properties }: { properties: Property[] }) {
+export function PortfolioExplorer({ properties, initialBrand = "All" }: { properties: Property[]; initialBrand?: string }) {
   const [q, setQ] = useState("");
   const [category, setCategory] = useState("All");
   const [state, setState] = useState("All");
   const [city, setCity] = useState("All");
-  const [brand, setBrand] = useState("All");
+  const [brand, setBrand] = useState(initialBrand);
   const [view, setView] = useState<"grid" | "map">("grid");
 
   const states = uniq(properties.map((p) => p.stateName));

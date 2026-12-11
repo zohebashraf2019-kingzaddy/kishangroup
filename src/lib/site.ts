@@ -50,11 +50,13 @@ export const nav = [
  * ("premium brands licensed by Marriott, Hilton, Radisson and Best Western")
  * plus Wyndham, which flags a current portfolio hotel.
  * Shown as typographic wordmarks — swap for official logo files once brand-usage approval is in hand.
+ * `portfolioBrand` matches the `brand` field in properties.ts; tiles with matching properties
+ * link to the portfolio filtered to that brand (keeps visitors on-site instead of sending them to brand sites).
  */
 export const brands = [
-  { name: "Marriott", sub: "Bonvoy" },
+  { name: "Marriott", sub: "Bonvoy", portfolioBrand: "Marriott" },
   { name: "Hilton", sub: "Hotels & Resorts" },
-  { name: "Best Western", sub: "Hotels & Resorts" },
+  { name: "Best Western", sub: "Hotels & Resorts", portfolioBrand: "Best Western" },
   { name: "Radisson", sub: "Hotel Group" },
-  { name: "Wyndham", sub: "Hotels & Resorts" },
-];
+  { name: "Wyndham", sub: "Hotels & Resorts", portfolioBrand: "Wyndham" },
+] as { name: string; sub: string; portfolioBrand?: string }[];
