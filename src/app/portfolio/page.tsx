@@ -19,7 +19,7 @@ export default function PortfolioPage() {
         eyebrow="Our Portfolio"
         lines={["A Portfolio of", "Distinction."]}
         intro="Hotels flagged with Marriott, Best Western and Wyndham brands, a new hotel in development and executive office space — across Nevada, Alaska, Montana and Texas."
-        image={media.hotelExterior}
+        image={media.fourPointsJuneau}
         crumbs={[{ label: "Our Portfolio", href: "/portfolio" }]}
         short
       />
@@ -28,7 +28,7 @@ export default function PortfolioPage() {
           <PortfolioExplorer properties={publishedProperties} />
         </div>
       </section>
-      <ClosingCta image={media.heroTower} />
+      <ClosingCta image={media.baranof} />
     </>
   );
 }

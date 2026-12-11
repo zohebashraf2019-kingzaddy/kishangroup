@@ -18,7 +18,7 @@ export default function ContactPage() {
       <PageHero
         eyebrow="Contact"
         lines={["Let’s Start", "a Conversation."]}
-        image={media.heroExterior}
+        image={media.fourPointsAnchorage}
         crumbs={[{ label: "Contact", href: "/contact" }]}
         short
       />

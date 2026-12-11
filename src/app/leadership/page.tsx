@@ -62,7 +62,7 @@ export default function LeadershipPage() {
         </div>
       </section>
 
-      <ClosingCta image={media.heroTower} />
+      <ClosingCta image={media.travelodgeJuneau} />
     </>
   );
 }

@@ -48,6 +48,7 @@ Without email env vars the form runs in **demo mode** and offers the generated P
 | Job postings (empty → general application shown) | `src/data/jobs.ts` |
 | Photography registry (authentic vs demo) | `src/lib/media.ts` |
 | Hero film | `public/video/kishan-film.mp4` + poster |
+| Property photos (`image` + optional `gallery` per property) | `public/images/properties/` + `src/data/properties.ts` |
 
 Map outlines are pre-generated: `node scripts/build-map.mjs`.
 
@@ -55,11 +56,12 @@ Map outlines are pre-generated: `node scripts/build-map.mjs`.
 
 - Property list = official Property Directory (Dec 2026). "Four Points at Sheraton Juneau" corrected to *Four Points by Sheraton Juneau*.
 - **Hotel Bayfront** still says "Coming Soon 2025" on the live site. Confirm the timeline.
-- **Best Western Helena**: the booking URL says "Helena Capitol Hotel". Confirm the exact name.
+- **Best Western Helena/Capitol Hotel**: name updated to match the official Best Western listing (the Kishan directory says "Best Western Helena").
 - **Hotel Arya (Miami)** and the other historical properties in the brief are **not** on the current directory. Hotel Arya is kept with `published: false`.
 - HQ address uses the live site (5851 S. Virginia St., Reno, NV 89502), not the 1975 Selmi Drive address in the brief.
 - Statistics come only from published facts (property count, states, brand relationships, three founding grandsons). There are no invented revenue, room or year figures.
 - Corporate values are **proposed messaging** drawn from About-page language.
 - Brand relationships are shown as typographic wordmarks. Swap in official logo files once brand-usage approval is in hand.
+- **Property photos** (`public/images/properties/`) are photos of each hotel, supplied by Nexora or taken from the hotel's official brand page (Marriott / Best Western). Confirm the client is cleared to use brand-site photography, or swap in the company's own shots. Interior and lifestyle shots elsewhere are still Unsplash demo images.
 - Demo imagery from Unsplash is flagged `authentic: false` in `src/lib/media.ts`. The hero film is a brand mood film, not footage of company properties. Replace both with licensed property photography and footage when available.
 - `/admin` is a **clearly labelled preview** with no backend. Production plan: Supabase Auth + RLS + role-based access.

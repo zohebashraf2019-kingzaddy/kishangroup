@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     title: "The Kishan Group — A Legacy of Excellence",
     description: site.description,
     url: "/",
-    images: [{ url: "/images/architecture-tower.webp", width: 1766, height: 1334, alt: "The Kishan Group" }],
+    images: [{ url: "/images/properties/baranof.webp", width: 1780, height: 1152, alt: "The Kishan Group" }],
   },
   twitter: { card: "summary_large_image" },
   robots: { index: true, follow: true },

@@ -20,7 +20,7 @@ export default function Home() {
 
       {/* 2 — Corporate introduction */}
       <SplitFeature
-        image={media.heroExterior}
+        image={media.baranof}
         eyebrow="Who We Are"
         lines={["Rooted in Family.", "Built on Excellence."]}
         body={
@@ -96,7 +96,7 @@ export default function Home() {
       {/* 8 — Real estate */}
       <SplitFeature
         dark
-        image={media.officeTowers}
+        image={media.bayfront}
         eyebrow="Real Estate & Development"
         lines={["Creating Value.", "Building for Generations."]}
         body={
@@ -108,7 +108,7 @@ export default function Home() {
       />
 
       {/* 9 — Signature expanding image */}
-      <ExpandingImage image={media.heroTower} eyebrow="Built to Endure" lines={["Places worth", "returning to."]} />
+      <ExpandingImage image={media.fourPointsJuneau} eyebrow="Built to Endure" lines={["Places worth", "returning to."]} />
 
       {/* 10 — Legacy & values */}
       <section className="bg-ivory py-24 md:py-36">
@@ -190,7 +190,7 @@ export default function Home() {
       />
 
       {/* 15 — Closing CTA */}
-      <ClosingCta image={media.hotelExterior} />
+      <ClosingCta image={media.westonInn} />
     </>
   );
 }

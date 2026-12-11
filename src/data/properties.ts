@@ -26,6 +26,7 @@ export type Property = {
   destination?: string;
   officialUrl?: string; // official brand page — reservations route here
   image?: string; // authentic property photo (local path). Omit until supplied.
+  gallery?: { src: string; alt: string }[]; // extra property photos for the detail page
   published: boolean;
   note?: string; // internal verification note, never rendered
 };
@@ -50,9 +51,9 @@ export const properties: Property[] = [
     destination:
       "South Reno, with direct access to Interstate 580 and a short drive to Lake Tahoe and the Sierra Nevada.",
     officialUrl: "https://www.bestwestern.com/en-us/book/hotel/reno/aiden-by-best-western-south-reno/29093",
-    image: "/images/best-western-exterior.webp",
+    image: "/images/properties/aiden-courtyard.webp",
+    gallery: [{ src: "/images/properties/aiden-pool.webp", alt: "Aiden by Best Western South Reno pool and courtyard" }],
     published: true,
-    note: "Exterior photo supplied by Nexora — confirm it shows this property.",
   },
   {
     slug: "four-points-by-sheraton-anchorage-downtown",
@@ -72,6 +73,7 @@ export const properties: Property[] = [
       "A Four Points by Sheraton hotel in downtown Anchorage, part of the Marriott Bonvoy portfolio.",
     destination: "Downtown Anchorage, Alaska’s largest city and gateway to Southcentral Alaska.",
     officialUrl: "https://www.marriott.com/en-us/hotels/ancfp-four-points-anchorage-downtown/overview/",
+    image: "/images/properties/four-points-anchorage.webp",
     published: true,
   },
   {
@@ -91,6 +93,7 @@ export const properties: Property[] = [
     summary: "A Best Western hotel in the town of West Yellowstone, Montana.",
     destination: "West Yellowstone, the town at the West Entrance of Yellowstone National Park.",
     officialUrl: "https://www.bestwestern.com/en-us/book/hotel/west-yellowstone/best-western-weston-inn/27042",
+    image: "/images/properties/weston-inn.webp",
     published: true,
   },
   {
@@ -110,6 +113,7 @@ export const properties: Property[] = [
     summary: "A Travelodge by Wyndham hotel on Glacier Highway in Juneau, Alaska.",
     destination: "Juneau’s Mendenhall Valley area, near Juneau International Airport.",
     officialUrl: "https://www.wyndhamhotels.com/travelodge/juneau-alaska/travelodge-hotel-juneau",
+    image: "/images/properties/travelodge-juneau.webp",
     published: true,
   },
   {
@@ -129,6 +133,7 @@ export const properties: Property[] = [
     summary: "The Baranof Hotel in downtown Juneau, part of Best Western’s BW Signature Collection.",
     destination: "Downtown Juneau, Alaska’s capital city.",
     officialUrl: "https://www.bestwestern.com/en-us/book/rooms/02019",
+    image: "/images/properties/baranof.webp",
     published: true,
   },
   {
@@ -148,12 +153,13 @@ export const properties: Property[] = [
     summary: "A Four Points by Sheraton hotel on Egan Drive in Juneau, part of the Marriott Bonvoy portfolio.",
     destination: "Juneau’s downtown waterfront, Alaska’s capital city.",
     officialUrl: "https://www.marriott.com/en-us/hotels/jnufp-four-points-juneau/overview/",
+    image: "/images/properties/four-points-juneau.webp",
     published: true,
     note: "Directory lists it as 'Four Points at Sheraton Juneau' — corrected to the brand's name.",
   },
   {
     slug: "best-western-helena",
-    name: "Best Western Helena",
+    name: "Best Western Helena/Capitol Hotel",
     category: "Hospitality",
     status: "Operating",
     brand: "Best Western",
@@ -165,11 +171,12 @@ export const properties: Property[] = [
     zip: "59601",
     lat: 46.5884,
     lng: -112.0124,
-    summary: "A Best Western hotel on Eleventh Avenue in Helena, Montana.",
+    summary: "A Best Western hotel on Eleventh Avenue in Helena, Montana, near the State Capitol and historic Last Chance Gulch.",
     destination: "Helena, Montana’s capital city.",
     officialUrl: "https://www.bestwestern.com/en-us/book/hotel/helena/best-western-helena-capitol-hotel/27086",
+    image: "/images/properties/helena.webp",
     published: true,
-    note: "Booking URL slug is 'best-western-helena-capitol-hotel' — confirm the exact current hotel name.",
+    note: "Name matches the official Best Western listing (Dec 2026). Kishan directory says 'Best Western Helena'.",
   },
   {
     slug: "hotel-bayfront-corpus-christi",
@@ -186,6 +193,7 @@ export const properties: Property[] = [
     summary:
       "A hotel project on North Water Street in Corpus Christi, listed by the company as coming soon.",
     destination: "Downtown Corpus Christi near the city’s bayfront.",
+    image: "/images/properties/hotel-bayfront.webp",
     published: true,
     note: "Official directory still reads 'COMING SOON 2025' — confirm current opening timeline.",
   },
@@ -203,6 +211,7 @@ export const properties: Property[] = [
     lng: -119.8117,
     summary: "Executive office suites on Lakeside Court in southwest Reno.",
     destination: "Southwest Reno, near Virginia Lake.",
+    image: "/images/properties/lakeside-executive-suites.webp",
     published: true,
     note: "Leasing contact/availability not published — inquiries route to the corporate form.",
   },

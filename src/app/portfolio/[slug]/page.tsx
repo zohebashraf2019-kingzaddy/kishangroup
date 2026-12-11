@@ -7,6 +7,7 @@ import { PropertyCard } from "@/components/portfolio/PropertyCard";
 import { PortfolioMap } from "@/components/portfolio/PortfolioMap";
 import { InquiryForm } from "@/components/forms/InquiryForm";
 import { getProperty, publishedProperties } from "@/data/properties";
+import { SmartImage } from "@/components/SmartImage";
 import { media } from "@/lib/media";
 import { site } from "@/lib/site";
 
@@ -148,6 +149,18 @@ export default async function PropertyPage({ params }: { params: Promise<{ slug:
           </aside>
         </div>
       </section>
+
+      {p.image && (
+        <section className="bg-ivory pb-20 md:pb-28" aria-label="Photo gallery">
+          <div className={`container-lux grid gap-4 ${p.gallery?.length ? "md:grid-cols-2" : "max-w-5xl"}`}>
+            {[{ src: p.image, alt: `${p.name} exterior` }, ...(p.gallery ?? [])].map((g, i) => (
+              <Reveal key={g.src} delay={i * 0.1} className="group relative aspect-[16/10] overflow-hidden bg-navy">
+                <SmartImage src={g.src} alt={g.alt} fill sizes={p.gallery?.length ? "(min-width:768px) 50vw, 100vw" : "100vw"} className="object-cover transition-transform duration-[1.6s] ease-[var(--ease-lux)] group-hover:scale-[1.04]" />
+              </Reveal>
+            ))}
+          </div>
+        </section>
+      )}
 
       <section className="bg-ivory pb-20 md:pb-28" aria-label="Location map">
         <div className="container-lux">

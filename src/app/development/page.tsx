@@ -46,7 +46,7 @@ export default function DevelopmentPage() {
 
       <SplitFeature
         dark
-        image={media.heroTower}
+        image={media.bayfront}
         eyebrow="In Development"
         lines={["Hotel Bayfront,", "Corpus Christi."]}
         body={<p>Located at 601 N Water St in downtown Corpus Christi, Texas, Hotel Bayfront is listed by The Kishan Group as coming soon — extending the portfolio to the Gulf Coast.</p>}
@@ -69,7 +69,7 @@ export default function DevelopmentPage() {
         </p>
       </section>
 
-      <ClosingCta image={media.hotelExterior} />
+      <ClosingCta image={media.westonInn} />
     </>
   );
 }

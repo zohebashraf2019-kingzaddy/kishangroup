@@ -20,7 +20,7 @@ export default function AboutPage() {
         eyebrow="About The Kishan Group"
         lines={["A Family Legacy.", "An Enduring Vision."]}
         intro="Named after their grandfather, Kishan Gosal, three of his grandsons founded The Kishan Group — a hotel management and development company now operating premium select-service and lifestyle hotels from Alaska to Texas."
-        image={media.heroTower}
+        image={media.baranof}
         crumbs={[{ label: "About Us", href: "/about" }]}
       />
 
@@ -91,7 +91,7 @@ export default function AboutPage() {
       </section>
 
       <StatsBand />
-      <ClosingCta image={media.resortPool} />
+      <ClosingCta image={media.fourPointsJuneau} />
     </>
   );
 }

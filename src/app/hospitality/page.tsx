@@ -68,7 +68,7 @@ export default function HospitalityPage() {
         </div>
       </section>
 
-      <ClosingCta image={media.resortPool} />
+      <ClosingCta image={media.aidenPool} />
     </>
   );
 }

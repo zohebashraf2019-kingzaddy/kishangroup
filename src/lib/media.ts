@@ -9,8 +9,16 @@ export type Media = { src: string; alt: string; authentic: boolean };
 const u = (id: string, w = 2000) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=75`;
 
 export const media = {
-  heroTower: { src: "/images/architecture-tower.webp", alt: "High-rise hotel tower with glass balconies at dusk", authentic: true },
-  heroExterior: { src: "/images/best-western-exterior.webp", alt: "Hotel exterior with palm trees and warm evening lighting", authentic: true },
+  // Portfolio photography (official property / brand imagery of Kishan Group hotels)
+  baranof: { src: "/images/properties/baranof.webp", alt: "Baranof Hotel, BW Signature Collection, in downtown Juneau at dusk", authentic: true },
+  fourPointsAnchorage: { src: "/images/properties/four-points-anchorage.webp", alt: "Four Points by Sheraton Anchorage Downtown entrance at twilight", authentic: true },
+  fourPointsJuneau: { src: "/images/properties/four-points-juneau.webp", alt: "Four Points by Sheraton Juneau with mountains behind at dusk", authentic: true },
+  aidenCourtyard: { src: "/images/properties/aiden-courtyard.webp", alt: "Aiden by Best Western South Reno courtyard and fire pit at sunset", authentic: true },
+  aidenPool: { src: "/images/properties/aiden-pool.webp", alt: "Aiden by Best Western South Reno pool deck", authentic: true },
+  travelodgeJuneau: { src: "/images/properties/travelodge-juneau.webp", alt: "Travelodge by Wyndham Juneau beneath forested mountains", authentic: true },
+  westonInn: { src: "/images/properties/weston-inn.webp", alt: "Best Western Weston Inn in West Yellowstone at sunset", authentic: true },
+  bayfront: { src: "/images/properties/hotel-bayfront.webp", alt: "Hotel Bayfront tower on North Water Street, Corpus Christi", authentic: true },
+  lakeside: { src: "/images/properties/lakeside-executive-suites.webp", alt: "Lakeside Executive Suites office building in Reno", authentic: true },
   resortPool: { src: u("1566073771259-6a8506099945"), alt: "Hotel pool terrace at twilight", authentic: false },
   hotelExterior: { src: u("1542314831-068cd1dbfeeb"), alt: "Luxury hotel exterior and pool", authentic: false },
   lobby: { src: u("1578683010236-d716f9a3f461"), alt: "Refined hotel lobby interior", authentic: false },
