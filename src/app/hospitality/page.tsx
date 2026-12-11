@@ -22,7 +22,7 @@ export default function HospitalityPage() {
         eyebrow="Hospitality Management"
         lines={["Hospitality Beyond", "Expectations."]}
         intro="Premium select-service and lifestyle hotels, managed with one customer-first standard from Alaska to Nevada."
-        image={media.lobby}
+        image={media.fpJuneauLobby}
         crumbs={[{ label: "Hospitality", href: "/hospitality" }]}
       />
 
@@ -41,7 +41,7 @@ export default function HospitalityPage() {
 
       <SplitFeature
         dark
-        image={media.guestRoom}
+        image={media.fpJuneauKing}
         eyebrow="Customer-First Care"
         lines={["One Standard,", "Every Property."]}
         body={

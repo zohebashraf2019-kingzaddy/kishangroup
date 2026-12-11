@@ -60,7 +60,7 @@ export default async function PropertyPage({ params }: { params: Promise<{ slug:
     ],
   };
 
-  const heroImage = p.image ? { src: p.image, alt: `${p.name} exterior`, authentic: true } : isHotel ? media.lobby : media.officeInterior;
+  const heroImage = p.image ? { src: p.image, alt: `${p.name} exterior`, authentic: true } : isHotel ? media.fpJuneauLobby : media.officeInterior;
 
   return (
     <>

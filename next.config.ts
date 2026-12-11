@@ -18,7 +18,8 @@ const nextConfig: NextConfig = {
   },
   images: {
     formats: ["image/avif", "image/webp"],
-    remotePatterns: [new URL("https://images.unsplash.com/**")],
+    // Object form so the query string (?auto=format&w=...) is allowed. The URL() form required an empty query and blocked every image.
+    remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com", pathname: "/**" }],
   },
   async headers() {
     return [

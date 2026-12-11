@@ -81,7 +81,7 @@ export default function Home() {
 
       {/* 7 — Hospitality */}
       <SplitFeature
-        image={media.lobby}
+        image={media.fpJuneauLobby}
         eyebrow="Hospitality Management"
         lines={["Hospitality Beyond", "Expectations."]}
         body={
@@ -178,7 +178,7 @@ export default function Home() {
 
       {/* 14 — Careers */}
       <SplitFeature
-        image={media.guestRoom}
+        image={media.fpJuneauFrontDesk}
         eyebrow="Careers"
         lines={["Build Your Future", "With Us."]}
         body={

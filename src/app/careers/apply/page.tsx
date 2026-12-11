@@ -22,7 +22,7 @@ export default async function ApplyPage({ searchParams }: { searchParams: Promis
         eyebrow="Employment Application"
         lines={["Apply Online."]}
         intro="Five short steps, about ten minutes. Your completed application is delivered directly to our hiring team."
-        image={media.lobby}
+        image={media.fpJuneauLobby}
         crumbs={[
           { label: "Careers", href: "/careers" },
           { label: "Apply", href: "/careers/apply" },

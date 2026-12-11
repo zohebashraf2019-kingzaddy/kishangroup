@@ -28,7 +28,7 @@ export default function CareersPage() {
         eyebrow="Careers"
         lines={["Build Your Future", "With Us."]}
         intro="We’re hiring for multiple positions across various departments — and looking for people who are passionate about their work and committed to delivering exceptional results."
-        image={media.guestRoom}
+        image={media.fpJuneauFrontDesk}
         crumbs={[{ label: "Careers", href: "/careers" }]}
       />
 
@@ -96,7 +96,7 @@ export default function CareersPage() {
 
       <SplitFeature
         dark
-        image={media.lobby}
+        image={media.fpJuneauLounge}
         eyebrow="Our Approach"
         lines={["Your Goals,", "Our Priority."]}
         body={<p>We believe the key to success is a collaborative approach. Our team works closely with you every step of the way to make sure our business needs align with your goals and objectives.</p>}
